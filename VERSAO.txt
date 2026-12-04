@@ -1,3 +1,4 @@
 ENTREATOS — correção de capas
 
 Atualização das URLs dos pôsteres de Stranger Things, The Last of Us e Coraline.
+Correção: URL do pôster de Stranger Things atualizada para o CDN do TMDB.

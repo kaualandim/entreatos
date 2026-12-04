@@ -99,3 +99,8 @@ Desenvolvido para a disciplina Desenvolvimento de Interfaces — 2/2026. O objet
 ## Créditos das imagens
 
 Os pôsteres são carregados de fontes externas e podem depender de conexão com a internet. Entre as fontes consultadas estão IMP Awards (Stranger Things), The Last of Us Wiki (arte promocional de The Last of Us) e Cinema King (pôster de Coraline). As imagens permanecem pertencentes aos respectivos titulares.
+
+
+### Correção de pôster — Stranger Things
+
+O endereço do pôster de *Stranger Things* foi atualizado para uma imagem hospedada no CDN de imagens do TMDB (`image.tmdb.org`), substituindo o endereço anterior que não carregava corretamente no GitHub Pages. A imagem depende de conexão com a internet.
