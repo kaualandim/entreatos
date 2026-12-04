@@ -1,4 +1,3 @@
-ENTREATOS — correção de capas
+ENTREATOS — login demonstrativo funcional
 
-Atualização das URLs dos pôsteres de Stranger Things, The Last of Us e Coraline.
-Correção: URL do pôster de Stranger Things atualizada para o CDN do TMDB.
+Cadastro de perfis no navegador, validação de e-mail e senha, login com conferência do hash, sessão ativa e botão de sair. O link “Esqueceu a senha?” foi estilizado como link discreto e explica que recuperação por e-mail exige backend.

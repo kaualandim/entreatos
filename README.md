@@ -9,8 +9,8 @@ O Entreatos é um protótipo acadêmico de descoberta de entretenimento. O site 
 - **HTML5:** estrutura semântica, navegação, formulários e diálogos.
 - **CSS3:** identidade visual, temas, cartões, carrossel e responsividade.
 - **JavaScript puro:** catálogo, pesquisa, filtros, favoritos, recomendações, modais e controles de acessibilidade.
-- **LocalStorage:** favoritos e preferências de tema, contraste e tamanho do texto.
-- **SessionStorage:** perfil demonstrativo durante a sessão atual.
+- **LocalStorage:** favoritos, preferências visuais e cadastro demonstrativo com hash de senha e salt, mantido neste navegador.
+- **SessionStorage:** mantém o perfil conectado durante a sessão atual do navegador.
 - **Google Fonts:** famílias Manrope e DM Sans.
 - **TMDB Image CDN:** origem de alguns pôsteres remotos utilizados como referência visual. O projeto não utiliza a API de dados do TMDB nem requer chave de API.
 
@@ -49,7 +49,7 @@ Não há dependências para instalar nem backend para iniciar.
 - Preferências visuais persistidas no navegador.
 - Navegação responsiva com menu para telas menores.
 - Formulário de contato com validação local.
-- Login/cadastro demonstrativo; não existe autenticação real e a senha não é armazenada.
+- Cadastro e login demonstrativos funcionais neste navegador: o cadastro registra e-mail e hash da senha; o login confere os dados e mantém a sessão ativa.
 
 ## Como adicionar uma produção
 
@@ -82,7 +82,8 @@ O projeto é um protótipo acadêmico e **não possui certificação de conformi
 - Parte dos pôsteres depende de imagens remotas e de conexão com a internet. O fallback evita que a ausência de uma imagem quebre o cartão.
 - O carrossel é uma faixa horizontal com controles de rolagem, não um slideshow automático.
 - Favoritos e preferências ficam somente no navegador utilizado.
-- Login/cadastro é uma simulação local, sem autenticação real, conta persistente ou armazenamento de senha.
+- Login/cadastro funciona apenas localmente neste navegador. Não existe servidor, banco de dados remoto nem autenticação segura de produção; o hash local pode ser apagado ao limpar os dados do navegador.
+- A opção “Esqueceu a senha?” informa a limitação: recuperação por e-mail exige backend e serviço de envio, que não fazem parte deste protótipo.
 - O formulário apenas valida os dados no navegador e não envia mensagens.
 - Recomendações por humor são demonstrativas e usam os dados cadastrados manualmente.
 
