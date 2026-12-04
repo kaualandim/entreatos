@@ -86,7 +86,9 @@ O projeto é um protótipo acadêmico e **não possui certificação de conformi
 - O formulário apenas valida os dados no navegador e não envia mensagens.
 - Recomendações por humor são demonstrativas e usam os dados cadastrados manualmente.
 
-## Créditos de imagens
+## Créditos
+- Pôster de Stranger Things: arte promocional disponibilizada no portfólio da BLT Communications (https://www.bltomato.com/project/stranger-things).
+ de imagens
 
 Alguns pôsteres são servidos pelo CDN de imagens do The Movie Database (TMDB). As imagens pertencem aos respectivos titulares. Entreatos é um projeto acadêmico independente, não afiliado, endossado ou certificado pelo TMDB. Consulte https://www.themoviedb.org/ e https://developer.themoviedb.org/docs/image-basics para informações sobre imagens e atribuição. Outros direitos permanecem com seus respectivos titulares.
 
@@ -96,7 +98,9 @@ Desenvolvido para a disciplina Desenvolvimento de Interfaces — 2/2026. O objet
 
 
 
-## Créditos das imagens
+## Créditos
+- Pôster de Stranger Things: arte promocional disponibilizada no portfólio da BLT Communications (https://www.bltomato.com/project/stranger-things).
+ das imagens
 
 Os pôsteres são carregados de fontes externas e podem depender de conexão com a internet. Entre as fontes consultadas estão IMP Awards (Stranger Things), The Last of Us Wiki (arte promocional de The Last of Us) e Cinema King (pôster de Coraline). As imagens permanecem pertencentes aos respectivos titulares.
 
