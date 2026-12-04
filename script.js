@@ -1,534 +1,154 @@
-const moodButtons = document.querySelectorAll(".moods button");
-
-moodButtons.forEach(button => {
-
-    button.addEventListener("click", () => {
-        button.classList.toggle("selected");
-    });
-
-});
-
-const recommendations = [
-    {
-        moods: ["ENGRAÇADO", "LEVE"],
-        title: "O Grande Hotel Budapeste",
-        genres: "Comédia · Drama · Aventura",
-        description: "Uma história divertida, visualmente marcante e cheia de personagens excêntricos."
-    },
-
-    {
-        moods: ["TENSO", "SOMBRIO"],
-        title: "Garota Exemplar",
-        genres: "Mistério · Suspense · Drama",
-        description: "Um suspense cheio de reviravoltas para quem quer uma história que prende até o fim."
-    },
-
-    {
-        moods: ["ESTRANHO", "PRA PENSAR"],
-        title: "Brilho Eterno de uma Mente sem Lembranças",
-        genres: "Drama · Romance · Ficção científica",
-        description: "Uma história diferente sobre memória, relacionamentos e aquilo que escolhemos lembrar."
-    },
-
-    {
-        moods: ["EMOCIONANTE", "ACONCHEGANTE"],
-        title: "Pequena Miss Sunshine",
-        genres: "Comédia · Drama",
-        description: "Uma viagem familiar divertida, estranha e cheia de momentos inesperadamente emocionantes."
-    }
-];
-
-const discoverButton = document.querySelector(".discover-button");
-const discoveryResult = document.querySelector("#discoveryResult");
-
-discoverButton.addEventListener("click", () => {
-
-    const selectedButtons = document.querySelectorAll(".moods button.selected");
-
-    if (selectedButtons.length === 0) {
-        alert("Escolha pelo menos uma opção para descobrir uma história.");
-        return;
-    }
-
-    const selectedMoods = Array.from(selectedButtons)
-        .map(button => button.textContent.trim());
-
-    let recommendation = recommendations.find(movie =>
-        movie.moods.every(mood => selectedMoods.includes(mood))
-    );
-
-    if (!recommendation) {
-        recommendation = recommendations[
-            Math.floor(Math.random() * recommendations.length)
-        ];
-    }
-
-    discoveryResult.innerHTML = `
-        <p class="section-label">SUA PRÓXIMA HISTÓRIA</p>
-
-        <h3>${recommendation.title}</h3>
-
-        <p class="result-genres">
-            ${recommendation.genres}
-        </p>
-
-        <p>
-            ${recommendation.description}
-        </p>
-
-        <button>VER RECOMENDAÇÃO</button>
-    `;
-
-    discoveryResult.style.display = "block";
-
-    discoveryResult.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
-
-});
-
-// CATÁLOGO: os títulos ficam cadastrados neste array de objetos.
+// ENTREATOS — JavaScript organizado por funcionalidades.
+// Para adicionar um título, inclua um novo objeto em catalogItems.
 const catalogItems = [
-    { title: "Interestelar", type: "Filme", year: 2014, genre: "Ficção científica", description: "Uma jornada pelo espaço em busca de um novo futuro para a humanidade." },
-    { title: "O Grande Hotel Budapeste", type: "Filme", year: 2014, genre: "Comédia", description: "As aventuras excêntricas de um concierge e seu jovem aprendiz." },
-    { title: "Garota Exemplar", type: "Filme", year: 2014, genre: "Suspense", description: "O desaparecimento de uma mulher transforma um casamento em mistério." },
-    { title: "Pequena Miss Sunshine", type: "Filme", year: 2006, genre: "Drama", description: "Uma família improvável embarca em uma viagem cheia de descobertas." },
-    { title: "A Origem", type: "Filme", year: 2010, genre: "Ficção científica", description: "Um especialista em sonhos recebe uma missão quase impossível." },
-    { title: "O Show de Truman", type: "Filme", year: 1998, genre: "Drama", description: "Um homem começa a desconfiar que sua vida não é exatamente o que parece." },
-    { title: "Ruptura", type: "Série", year: 2022, genre: "Suspense", description: "Funcionários passam por um procedimento que separa suas memórias pessoais e profissionais." },
-    { title: "The Office", type: "Série", year: 2005, genre: "Comédia", description: "O cotidiano peculiar dos funcionários de uma empresa de papel." },
-    { title: "Dark", type: "Série", year: 2017, genre: "Mistério", description: "O desaparecimento de crianças revela segredos que atravessam gerações." },
-    { title: "One Piece", type: "Anime", year: 1999, genre: "Aventura", description: "Luffy e sua tripulação partem em busca do maior tesouro dos mares." },
-    { title: "Death Note", type: "Anime", year: 2006, genre: "Suspense", description: "Um estudante encontra um caderno capaz de mudar o destino de qualquer pessoa." },
-    { title: "Your Name", type: "Anime", year: 2016, genre: "Romance", description: "Dois jovens passam a trocar de corpos e tentam entender essa conexão." }
+  {title:'Interestelar',type:'Filme',year:2014,genre:'Ficção científica',moods:['reflexivo','emocionante'],description:'Uma equipe atravessa os limites do espaço em busca de um futuro para a humanidade.',poster:'https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg',featured:true},
+  {title:'A Origem',type:'Filme',year:2010,genre:'Ficção científica',moods:['tenso','reflexivo'],description:'Um especialista em invadir sonhos recebe uma missão que desafia a realidade.',poster:'https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg',featured:true},
+  {title:'Parasita',type:'Filme',year:2019,genre:'Suspense',moods:['tenso','reflexivo'],description:'Duas famílias de realidades opostas se aproximam em uma trama cheia de camadas.',poster:'https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg',featured:true},
+  {title:'Duna: Parte Dois',type:'Filme',year:2024,genre:'Ficção científica',moods:['emocionante','sombrio'],description:'Paul Atreides une forças aos Fremen e encara o destino que se desenha em Arrakis.',poster:'https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg',featured:true},
+  {title:'O Grande Hotel Budapeste',type:'Filme',year:2014,genre:'Comédia',moods:['engracado','leve'],description:'As aventuras excêntricas de um concierge e seu jovem aprendiz em um hotel europeu.',poster:'https://image.tmdb.org/t/p/w500/eWdyYQreja6JGCzqHWXpWHDrrPo.jpg',featured:true},
+  {title:'O Show de Truman',type:'Filme',year:1998,genre:'Drama',moods:['reflexivo','leve'],description:'Um homem começa a desconfiar que sua vida perfeita esconde uma grande encenação.',poster:'https://cdn.posteritati.com/posters/000/000/071/595/the-truman-show-md-web.jpg',featured:true},
+  {title:'Garota Exemplar',type:'Filme',year:2014,genre:'Suspense',moods:['tenso','sombrio'],description:'O desaparecimento de uma mulher transforma um casamento em um mistério público.',poster:'https://cdn.posteritati.com/posters/000/000/050/625/gone-girl-md-web.jpg'},
+  {title:'Pequena Miss Sunshine',type:'Filme',year:2006,genre:'Drama',moods:['engracado','emocionante'],description:'Uma família improvável cruza o país em uma viagem divertida e afetuosa.',poster:'https://images.moviebuff.com/0d18a065-3bf1-4af8-b7e3-b8899227c3c1?w=1000'},
+  {title:'O Castelo Animado',type:'Anime',year:2004,genre:'Fantasia',moods:['leve','emocionante'],description:'Uma jovem é transformada por uma maldição e encontra abrigo em um castelo mágico.',poster:'https://image.tmdb.org/t/p/w500/6pZgH10jhpToPcf0uvyTCPFhWpI.jpg',featured:true},
+  {title:'A Viagem de Chihiro',type:'Anime',year:2001,genre:'Fantasia',moods:['reflexivo','emocionante'],description:'Chihiro entra em um mundo fantástico e precisa encontrar coragem para salvar sua família.',poster:'https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg'},
+  {title:'Your Name',type:'Anime',year:2016,genre:'Romance',moods:['emocionante','leve'],description:'Dois jovens que nunca se encontraram começam misteriosamente a trocar de corpos.',poster:'https://image.tmdb.org/t/p/w500/q719jXXEzOoYaps6babgKnONONX.jpg'},
+  {title:'Akira',type:'Anime',year:1988,genre:'Ficção científica',moods:['sombrio','tenso'],description:'Em uma Neo-Tóquio futurista, um poder extraordinário ameaça mudar tudo.',poster:'https://image.tmdb.org/t/p/w500/neZ0ykEsPqxamsX6o5QNUFILQrz.jpg'},
+  {title:'One Piece',type:'Anime',year:1999,genre:'Aventura',moods:['emocionante','leve'],description:'Luffy reúne uma tripulação e parte em busca do lendário tesouro One Piece.',poster:'https://i.pinimg.com/736x/be/ef/6f/beef6fdc70c5c549a5ad42a09b6fc36d.jpg',featured:true},
+  {title:'Death Note',type:'Anime',year:2006,genre:'Suspense',moods:['tenso','sombrio'],description:'Um estudante encontra um caderno sobrenatural e passa a desafiar os limites da justiça.',poster:'https://image.tmdb.org/t/p/w500/iigTJJskR1PcjjXqxdyJwVB3BoU.jpg'},
+  {title:'Ruptura',type:'Série',year:2022,genre:'Ficção científica',moods:['tenso','reflexivo'],description:'Funcionários passam por um procedimento que separa suas memórias pessoais e profissionais.',poster:'https://image.tmdb.org/t/p/w500/pPHpeI2X1qEd1CS1SeyrdhZ4qnT.jpg',featured:true},
+  {title:'Breaking Bad',type:'Série',year:2008,genre:'Drama',moods:['tenso','sombrio'],description:'Um professor de química toma decisões extremas após receber um diagnóstico difícil.',poster:'https://image.tmdb.org/t/p/w500/ggFHVNu6YYI5L9pCfOacjizRGt.jpg'},
+  {title:'Stranger Things',type:'Série',year:2016,genre:'Fantasia',moods:['tenso','emocionante'],description:'O desaparecimento de um garoto revela experiências secretas e uma dimensão assustadora.',poster:'https://www.impawards.com/tv/posters/stranger_things_xxlg.jpg'},
+  {title:'Dark',type:'Série',year:2017,genre:'Suspense',moods:['sombrio','reflexivo'],description:'O desaparecimento de crianças conecta famílias e segredos ao longo de gerações.',poster:'https://image.tmdb.org/t/p/w500/apbrbWs8M9lyOpJYU5WXrpFbk1Z.jpg'},
+  {title:'The Office',type:'Série',year:2005,genre:'Comédia',moods:['engracado','leve'],description:'O cotidiano absurdo e afetuoso dos funcionários de uma empresa de papel.',poster:'https://images.plex.tv/photo?scale=1&size=large-1280&url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Foriginal%2Fdg9e5fPRRId8PoBE0F6jl5y85Eu.jpg'},
+  {title:'The Last of Us',type:'Série',year:2023,genre:'Drama',moods:['sombrio','emocionante'],description:'Em um mundo devastado, duas pessoas atravessam uma jornada de sobrevivência e afeto.',poster:'https://static.wikia.nocookie.net/thelastofus/images/3/37/The_Last_of_Us_Official_Key_Art.jpg/revision/latest/scale-to-width-down/1200?cb=20230220034629'},
+  {title:'Arcane',type:'Série',year:2021,genre:'Animação',moods:['emocionante','sombrio'],description:'Duas irmãs seguem caminhos opostos em cidades divididas por poder e desigualdade.',poster:'https://image.tmdb.org/t/p/w500/fqldf2t8ztc9aiwn3k6mlX3tvRT.jpg'},
+  {title:'Oppenheimer',type:'Filme',year:2023,genre:'Drama',moods:['reflexivo','tenso'],description:'A trajetória do físico que liderou o desenvolvimento da primeira bomba atômica.',poster:'https://image.tmdb.org/t/p/w500/ptpr0kGAckfQkJeJIt8st5dglvd.jpg'},
+  {title:'Tudo em Todo o Lugar ao Mesmo Tempo',type:'Filme',year:2022,genre:'Ficção científica',moods:['engracado','reflexivo'],description:'Uma mulher comum descobre que precisa atravessar realidades para salvar o multiverso.',poster:'https://image.tmdb.org/t/p/w500/w3LxiVYdWWRvEVdn5RYq6jIqkb1.jpg'},
+  {title:'Coraline',type:'Filme',year:2009,genre:'Fantasia',moods:['sombrio','reflexivo'],description:'Uma garota encontra uma versão aparentemente perfeita de sua casa, com um segredo inquietante.',poster:'https://cinemaking.ocnk.net/data/cinemaking/product/20220624_cdf756.jpg'},
+  {title:'O Serviço de Entregas da Kiki',type:'Anime',year:1989,genre:'Aventura',moods:['leve','emocionante'],description:'Uma jovem bruxa inicia sua vida independente em uma cidade à beira-mar.',poster:'https://filmartgallery.com/cdn/shop/files/Kikis-Delivery-Service-Vintage-Movie-Poster-Original_548fbae1_5000x.jpg?v=1771944574'}
 ];
 
-const catalogGrid = document.querySelector("#catalogGrid");
-const catalogSearch = document.querySelector("#catalogSearch");
-const typeFilter = document.querySelector("#typeFilter");
-const catalogCount = document.querySelector("#catalogCount");
-const emptyMessage = document.querySelector("#emptyMessage");
+const $ = selector => document.querySelector(selector);
+const catalogGrid=$('#catalogGrid'),favoritesGrid=$('#favoritesGrid'),featuredTrack=$('#featuredTrack');
+const FAVORITES_KEY='entreatos-favorites-v2';
+let favoriteTitles=JSON.parse(localStorage.getItem(FAVORITES_KEY)||'[]');
+let activeType='todos';
+let activeItem=null;
+let lastFocusedElement=null;
 
-// Recupera os favoritos salvos no navegador.
-const FAVORITES_KEY = "entreatos-favorites";
-let favoriteTitles = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
-const favoritesGrid = document.querySelector("#favoritesGrid");
-const favoritesEmpty = document.querySelector("#favoritesEmpty");
-
-// Salva a lista atual no LocalStorage para ela continuar disponível depois.
-function saveFavorites() {
-    localStorage.setItem(FAVORITES_KEY, JSON.stringify(favoriteTitles));
+function posterMarkup(item){
+  const safeTitle=item.title.replaceAll('\"','&quot;');
+  const image=item.poster?`<img src="${item.poster}" alt="Pôster de ${safeTitle}" loading="lazy" decoding="async" onload="this.closest('.poster-frame').classList.add('poster-loaded')" onerror="this.closest('.poster-frame').classList.remove('poster-loaded');this.remove()">`:'';
+  return `<div class="poster-frame"><div class="poster-fallback" aria-hidden="true">${item.title}<small>${item.type} · ${item.year}</small></div>${image}<span class="poster-badge">${item.type}</span></div>`;
 }
 
-// Cria os cartões a partir dos dados cadastrados acima.
-function createCatalogCards(items) {
-    return items.map((item, index) => {
-        const isFavorite = favoriteTitles.includes(item.title);
-        return `
-            <article class="catalog-card">
-                <div class="catalog-art art-${index % 6}" aria-hidden="true">
-                    <span>${item.type}</span>
-                    <strong>${item.title}</strong>
-                    <small>${item.year}</small>
-                </div>
-                <div class="catalog-card-info">
-                    <div class="catalog-card-heading">
-                        <h3>${item.title}</h3>
-                        <span>${item.type}</span>
-                    </div>
-                    <p class="catalog-meta">${item.year} · ${item.genre}</p>
-                    <p>${item.description}</p>
-                    <button class="details-button" type="button" data-details-title="${item.title}">VER DETALHES</button>
-                    <button class="favorite-button ${isFavorite ? "is-favorite" : ""}"
-                        type="button" data-title="${item.title}"
-                        aria-pressed="${isFavorite}"
-                        aria-label="${isFavorite ? "Remover" : "Adicionar"} ${item.title} ${isFavorite ? "dos" : "aos"} favoritos">
-                        ${isFavorite ? "♥ Na minha lista" : "♡ Adicionar à minha lista"}
-                    </button>
-                </div>
-            </article>
-        `;
-    }).join("");
+function cardMarkup(item){
+  const favorite=favoriteTitles.includes(item.title);
+  return `<article class="catalog-card media-card">${posterMarkup(item)}<h3>${item.title}</h3><p class="media-meta">${item.year} · ${item.genre}</p><div class="card-actions"><button class="small-action" type="button" data-details="${item.title.replaceAll('"','&quot;')}">Detalhes</button><button class="small-action ${favorite?'is-favorite':''}" type="button" data-favorite="${item.title.replaceAll('"','&quot;')}" aria-pressed="${favorite}" aria-label="${favorite?'Remover':'Adicionar'} ${item.title} ${favorite?'dos':'aos'} favoritos">${favorite?'♥ Salvo':'♡ Salvar'}</button></div></article>`;
 }
-
-function renderCatalog(items) {
-    catalogGrid.innerHTML = createCatalogCards(items);
-    catalogCount.textContent = `${items.length} ${items.length === 1 ? "título encontrado" : "títulos encontrados"}`;
-    emptyMessage.hidden = items.length !== 0;
+function renderCatalog(){
+  const term=$('#catalogSearch').value.trim().toLocaleLowerCase('pt-BR');
+  const genre=$('#genreFilter').value;
+  const filtered=catalogItems.filter(item=>{
+    const text=`${item.title} ${item.genre} ${item.description} ${item.type}`.toLocaleLowerCase('pt-BR');
+    return (activeType==='todos'||item.type===activeType)&&(genre==='todos'||item.genre===genre)&&text.includes(term);
+  });
+  catalogGrid.innerHTML=filtered.map(cardMarkup).join('');
+  $('#catalogCount').textContent=`${filtered.length} ${filtered.length===1?'produção encontrada':'produções encontradas'}`;
+  $('#emptyMessage').hidden=filtered.length>0;
 }
-
-// Atualiza a seção Minha Lista com os títulos que o usuário salvou.
-function renderFavorites() {
-    const favoriteItems = catalogItems.filter(item => favoriteTitles.includes(item.title));
-    favoritesGrid.innerHTML = createCatalogCards(favoriteItems);
-    favoritesEmpty.hidden = favoriteItems.length !== 0;
+function renderFavorites(){
+  const items=catalogItems.filter(item=>favoriteTitles.includes(item.title));
+  favoritesGrid.innerHTML=items.map(cardMarkup).join('');
+  $('#favoritesEmpty').hidden=items.length>0;
 }
-
-// ELEMENTOS E FUNÇÕES DA JANELA DE DETALHES
-const detailsModal = document.querySelector("#detailsModal");
-const detailsArt = document.querySelector("#detailsArt");
-const detailsType = document.querySelector("#detailsType");
-const detailsTitle = document.querySelector("#detailsTitle");
-const detailsMeta = document.querySelector("#detailsMeta");
-const detailsDescription = document.querySelector("#detailsDescription");
-const detailsFavorite = document.querySelector("#detailsFavorite");
-let currentDetailsTitle = null;
-let lastDetailsTrigger = null;
-
-function updateDetailsFavoriteButton() {
-    const isFavorite = favoriteTitles.includes(currentDetailsTitle);
-    detailsFavorite.classList.toggle("is-favorite", isFavorite);
-    detailsFavorite.setAttribute("aria-pressed", String(isFavorite));
-    detailsFavorite.textContent = isFavorite ? "♥ Na minha lista" : "♡ Adicionar à minha lista";
+function renderFeatured(){
+  featuredTrack.innerHTML=catalogItems.filter(item=>item.featured).map(item=>`<article class="media-card">${posterMarkup(item)}<h3>${item.title}</h3><p class="media-meta">${item.year} · ${item.genre}</p><button class="small-action" type="button" data-details="${item.title.replaceAll('"','&quot;')}">Conhecer história ↗</button></article>`).join('');
 }
-
-function openDetails(title) {
-    const item = catalogItems.find(catalogItem => catalogItem.title === title);
-    if (!item) return;
-
-    currentDetailsTitle = item.title;
-    lastDetailsTrigger = document.activeElement;
-    detailsArt.className = `details-art art-${catalogItems.indexOf(item) % 6}`;
-    detailsArt.textContent = item.title;
-    detailsType.textContent = item.type;
-    detailsTitle.textContent = item.title;
-    detailsMeta.textContent = `${item.year} · ${item.genre}`;
-    detailsDescription.textContent = item.description;
-    updateDetailsFavoriteButton();
-
-    detailsModal.hidden = false;
-    detailsModal.setAttribute("aria-hidden", "false");
-    document.body.classList.add("modal-open");
-    detailsModal.querySelector(".details-close").focus();
+function saveFavorites(){localStorage.setItem(FAVORITES_KEY,JSON.stringify(favoriteTitles));}
+function toggleFavorite(title){favoriteTitles=favoriteTitles.includes(title)?favoriteTitles.filter(name=>name!==title):[...favoriteTitles,title];saveFavorites();renderCatalog();renderFavorites();renderFeatured();if(activeItem?.title===title)updateDetailsFavorite();}
+function openDetails(title,trigger){
+  const item=catalogItems.find(entry=>entry.title===title);if(!item)return;
+  activeItem=item;lastFocusedElement=trigger||document.activeElement;
+  $('#detailsType').textContent=`${item.type} · ${item.year}`;$('#detailsTitle').textContent=item.title;$('#detailsMeta').textContent=item.genre;$('#detailsDescription').textContent=item.description;
+  const poster=$('#detailsPoster');poster.style.backgroundImage=item.poster?`url("${item.poster}")`:'';poster.textContent=item.title;
+  updateDetailsFavorite();$('#detailsModal').hidden=false;document.body.classList.add('modal-open');$('#detailsModal').querySelector('.modal-close').focus();
 }
+function updateDetailsFavorite(){const button=$('#detailsFavorite'),saved=favoriteTitles.includes(activeItem.title);button.textContent=saved?'♥ Remover da minha lista':'♡ Adicionar à minha lista';button.setAttribute('aria-pressed',String(saved));}
+function closeModal(id){const modal=$(id);modal.hidden=true;document.body.classList.remove('modal-open');if(lastFocusedElement?.isConnected)lastFocusedElement.focus();lastFocusedElement=null;}
+document.addEventListener('click',event=>{
+  const details=event.target.closest('[data-details]');if(details){openDetails(details.dataset.details,details);return;}
+  const favorite=event.target.closest('[data-favorite]');if(favorite){toggleFavorite(favorite.dataset.favorite);return;}
+  if(event.target.closest('[data-close-details]')){closeModal('#detailsModal');return;}
+  if(event.target.closest('[data-close-account]')){closeModal('#accountModal');return;}
+});
+$('#detailsFavorite').addEventListener('click',()=>{if(activeItem){toggleFavorite(activeItem.title);updateDetailsFavorite();}});
+$('#catalogSearch').addEventListener('input',renderCatalog);$('#genreFilter').addEventListener('change',renderCatalog);
+document.querySelectorAll('.filter-chip').forEach(button=>button.addEventListener('click',()=>{activeType=button.dataset.type;document.querySelectorAll('.filter-chip').forEach(chip=>{const active=chip===button;chip.classList.toggle('active',active);chip.setAttribute('aria-pressed',String(active));});renderCatalog();}));
+$('#clearFilters').addEventListener('click',()=>{$('#catalogSearch').value='';$('#genreFilter').value='todos';activeType='todos';document.querySelectorAll('.filter-chip').forEach(chip=>{const active=chip.dataset.type==='todos';chip.classList.toggle('active',active);chip.setAttribute('aria-pressed',String(active));});renderCatalog();});
+function searchCatalog(term){$('#catalogSearch').value=term;renderCatalog();$('#catalogo').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+$('#quickSearchForm').addEventListener('submit',event=>{event.preventDefault();searchCatalog($('#quickSearch').value);});
+$('#carouselPrev').addEventListener('click',()=>featuredTrack.scrollBy({left:-220,behavior:'smooth'}));$('#carouselNext').addEventListener('click',()=>featuredTrack.scrollBy({left:220,behavior:'smooth'}));
 
-function closeDetails() {
-    detailsModal.hidden = true;
-    detailsModal.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("modal-open");
-    currentDetailsTitle = null;
-    if (lastDetailsTrigger && document.contains(lastDetailsTrigger)) lastDetailsTrigger.focus();
-    lastDetailsTrigger = null;
-}
-
-// Um único evento controla detalhes e favoritos em todos os cartões.
-document.addEventListener("click", event => {
-    const detailsButton = event.target.closest(".details-button");
-    if (detailsButton) {
-        openDetails(detailsButton.dataset.detailsTitle);
-        return;
-    }
-
-    if (event.target.closest("[data-close-details]")) {
-        closeDetails();
-        return;
-    }
-
-    const favoriteButton = event.target.closest(".favorite-button");
-    if (!favoriteButton || favoriteButton === detailsFavorite) return;
-
-    const title = favoriteButton.dataset.title;
-    if (favoriteTitles.includes(title)) {
-        favoriteTitles = favoriteTitles.filter(favorite => favorite !== title);
-    } else {
-        favoriteTitles.push(title);
-    }
-
-    saveFavorites();
-    filterCatalog();
-    renderFavorites();
-    if (currentDetailsTitle) updateDetailsFavoriteButton();
+// Recomendações simples por humor, usando apenas os dados cadastrados no catálogo.
+document.querySelectorAll('[data-mood]').forEach(button=>button.addEventListener('click',()=>{const selected=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(selected));}));
+$('#discoverButton').addEventListener('click',()=>{
+  const moods=[...document.querySelectorAll('[data-mood][aria-pressed="true"]')].map(button=>button.dataset.mood);
+  const result=$('#discoveryResult');
+  if(!moods.length){result.hidden=false;result.innerHTML='<p>Escolha pelo menos um clima para receber uma sugestão.</p>';return;}
+  const matches=catalogItems.filter(item=>item.moods?.some(mood=>moods.includes(mood)));
+  const pick=matches[Math.floor(Math.random()*matches.length)]||catalogItems[Math.floor(Math.random()*catalogItems.length)];
+  result.hidden=false;result.innerHTML=`<p class="eyebrow">SUA PRÓXIMA DESCOBERTA</p><h3>${pick.title}</h3><p>${pick.type} · ${pick.year} · ${pick.genre}</p><p>${pick.description}</p><button class="small-action" type="button" data-details="${pick.title.replaceAll('"','&quot;')}">Ver detalhes ↗</button>`;
 });
 
-// Permite fechar a janela com a tecla Escape.
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && !detailsModal.hidden) closeDetails();
-});
+// Painel de acessibilidade e preferências persistentes.
+const accessPanel=$('#accessibilityPanel');
+function openAccess(){lastFocusedElement=document.activeElement;accessPanel.hidden=false;$('#accessibilityClose').focus();}
+function closeAccess(){accessPanel.hidden=true;if(lastFocusedElement?.isConnected)lastFocusedElement.focus();lastFocusedElement=null;}
+$('#accessibilityOpen').addEventListener('click',openAccess);$('#footerAccess').addEventListener('click',openAccess);$('#accessibilityClose').addEventListener('click',closeAccess);
+function applyTheme(theme){document.body.classList.toggle('light-theme',theme==='light');localStorage.setItem('entreatos-theme',theme);}
+$('#themeDark').addEventListener('click',()=>applyTheme('dark'));$('#themeLight').addEventListener('click',()=>applyTheme('light'));
+let fontLevel=Number(localStorage.getItem('entreatos-font-level')||1);fontLevel=Math.max(0,Math.min(2,fontLevel));
+function applyFont(){document.documentElement.style.setProperty('--font-scale',[1,1.08,1.16][fontLevel]);localStorage.setItem('entreatos-font-level',String(fontLevel));}
+$('#fontIncrease').addEventListener('click',()=>{fontLevel=Math.min(2,fontLevel+1);applyFont();});$('#fontDecrease').addEventListener('click',()=>{fontLevel=Math.max(0,fontLevel-1);applyFont();});$('#fontReset').addEventListener('click',()=>{fontLevel=0;applyFont();});
+const contrastButton=$('#contrastToggle');function applyContrast(value){document.body.classList.toggle('high-contrast',value);contrastButton.setAttribute('aria-pressed',String(value));contrastButton.textContent=value?'Desativar alto contraste':'Ativar alto contraste';localStorage.setItem('entreatos-high-contrast',String(value));}
+contrastButton.addEventListener('click',()=>applyContrast(!document.body.classList.contains('high-contrast')));
+applyTheme(localStorage.getItem('entreatos-theme')||'dark');applyFont();applyContrast(localStorage.getItem('entreatos-high-contrast')==='true');
 
-// O botão de favorito dentro da janela também usa a mesma lista salva.
-detailsFavorite.addEventListener("click", () => {
-    if (!currentDetailsTitle) return;
+// Menu compacto para telas menores.
+$('#mobileMenuToggle').addEventListener('click',()=>{const menu=$('#mainMenu'),open=menu.classList.toggle('open');$('#mobileMenuToggle').setAttribute('aria-expanded',String(open));});
+$('#mainMenu').querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{$('#mainMenu').classList.remove('open');$('#mobileMenuToggle').setAttribute('aria-expanded','false');}));
 
-    if (favoriteTitles.includes(currentDetailsTitle)) {
-        favoriteTitles = favoriteTitles.filter(title => title !== currentDetailsTitle);
-    } else {
-        favoriteTitles.push(currentDetailsTitle);
-    }
+// Formulário de contato: validação local, sem envio para servidor.
+$('#contactForm').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;if(!form.checkValidity()){form.reportValidity();return;}$('#contactFeedback').textContent='Tudo certo! Os campos foram validados. Como este é um protótipo, a mensagem não foi enviada.';form.reset();});
 
-    saveFavorites();
-    filterCatalog();
-    renderFavorites();
-    updateDetailsFavoriteButton();
-});
-
-// Combina a pesquisa por texto com o filtro de formato.
-function filterCatalog() {
-    const searchTerm = catalogSearch.value.trim().toLowerCase();
-    const selectedType = typeFilter.value;
-
-    const filteredItems = catalogItems.filter(item => {
-        const matchesText = `${item.title} ${item.genre} ${item.description}`.toLowerCase().includes(searchTerm);
-        const matchesType = selectedType === "todos" || item.type === selectedType;
-        return matchesText && matchesType;
-    });
-
-    renderCatalog(filteredItems);
-}
-
-catalogSearch.addEventListener("input", filterCatalog);
-typeFilter.addEventListener("change", filterCatalog);
-
-// A busca rápida da primeira tela reaproveita o filtro do catálogo.
-const quickSearch = document.querySelector("#quickSearch");
-const quickSearchButton = document.querySelector("#quickSearchButton");
-const heroDiscoverButton = document.querySelector("#heroDiscoverButton");
-
-function runQuickSearch() {
-    catalogSearch.value = quickSearch.value;
-    typeFilter.value = "todos";
-    filterCatalog();
-    document.querySelector("#catalogo").scrollIntoView({ behavior: "smooth" });
-}
-
-quickSearchButton.addEventListener("click", runQuickSearch);
-quickSearch.addEventListener("keydown", event => {
-    if (event.key === "Enter") runQuickSearch();
-});
-heroDiscoverButton.addEventListener("click", () => {
-    document.querySelector("#catalogo").scrollIntoView({ behavior: "smooth" });
-    catalogSearch.focus({ preventScroll: true });
-});
-
-renderCatalog(catalogItems);
-renderFavorites();
-
-
-// CARROSSEL: mostra uma seleção de títulos do catálogo.
-const featuredTrack = document.querySelector("#featuredTrack");
-const carouselPrev = document.querySelector("#carouselPrev");
-const carouselNext = document.querySelector("#carouselNext");
-
-function renderFeatured() {
-    const featuredItems = catalogItems.slice(0, 6);
-    featuredTrack.innerHTML = featuredItems.map((item, index) => `
-        <article class="featured-card">
-            <div class="featured-art art-${index % 6}">
-                <span>${item.type} · ${item.year}</span>
-                <strong>${item.title}</strong>
-            </div>
-            <div class="featured-card-info">
-                <p>${item.genre}</p>
-                <button type="button" class="details-button" data-details-title="${item.title}">CONHECER HISTÓRIA</button>
-            </div>
-        </article>
-    `).join("");
-}
-
-carouselPrev.addEventListener("click", () => {
-    featuredTrack.scrollBy({ left: -300, behavior: "smooth" });
-});
-
-carouselNext.addEventListener("click", () => {
-    featuredTrack.scrollBy({ left: 300, behavior: "smooth" });
-});
-
-renderFeatured();
-
-
-// ACESSIBILIDADE: preferências visuais do usuário.
-const themeToggle = document.querySelector("#themeToggle");
-const fontIncrease = document.querySelector("#fontIncrease");
-const fontDecrease = document.querySelector("#fontDecrease");
-const contrastToggle = document.querySelector("#contrastToggle");
-
-// Restaura as preferências que foram salvas anteriormente.
-const savedTheme = localStorage.getItem("entreatos-theme");
-const savedFontSize = localStorage.getItem("entreatos-font-size") || "normal";
-const savedContrast = localStorage.getItem("entreatos-high-contrast") === "true";
-
-if (savedTheme === "light") document.body.classList.add("light-theme");
-if (savedFontSize === "large") document.body.classList.add("font-large");
-if (savedFontSize === "larger") document.body.classList.add("font-larger");
-if (savedContrast) document.body.classList.add("high-contrast");
-
-function updateAccessibilityButtons() {
-    const isLight = document.body.classList.contains("light-theme");
-    const isHighContrast = document.body.classList.contains("high-contrast");
-    themeToggle.textContent = isLight ? "☾ Modo escuro" : "☀ Modo claro";
-    themeToggle.setAttribute("aria-pressed", String(isLight));
-    contrastToggle.setAttribute("aria-pressed", String(isHighContrast));
-}
-
-// Alterna entre o tema escuro original e o tema claro.
-themeToggle.addEventListener("click", () => {
-    document.body.classList.toggle("light-theme");
-    localStorage.setItem("entreatos-theme", document.body.classList.contains("light-theme") ? "light" : "dark");
-    updateAccessibilityButtons();
-});
-
-// Aumenta a fonte em dois níveis, sem permitir tamanhos ilimitados.
-fontIncrease.addEventListener("click", () => {
-    document.body.classList.remove("font-large");
-    document.body.classList.add("font-larger");
-    localStorage.setItem("entreatos-font-size", "larger");
-});
-
-fontDecrease.addEventListener("click", () => {
-    if (document.body.classList.contains("font-larger")) {
-        document.body.classList.remove("font-larger");
-        document.body.classList.add("font-large");
-        localStorage.setItem("entreatos-font-size", "large");
-    } else {
-        document.body.classList.remove("font-large", "font-larger");
-        localStorage.setItem("entreatos-font-size", "normal");
-    }
-});
-
-// Liga ou desliga uma apresentação com contraste reforçado.
-contrastToggle.addEventListener("click", () => {
-    document.body.classList.toggle("high-contrast");
-    localStorage.setItem("entreatos-high-contrast", String(document.body.classList.contains("high-contrast")));
-    updateAccessibilityButtons();
-});
-
-updateAccessibilityButtons();
-
-
-// FORMULÁRIO DE CONTATO: valida os campos no próprio navegador.
-const contactForm = document.querySelector("#contactForm");
-const contactFeedback = document.querySelector("#contactFeedback");
-contactForm.addEventListener("submit", event => {
-    event.preventDefault();
-    if (!contactForm.checkValidity()) {
-        contactForm.reportValidity();
-        return;
-    }
-    contactFeedback.textContent = "Mensagem validada! Como este é um protótipo, ela não foi enviada a um servidor.";
-    contactForm.reset();
-});
-
-// LOGIN DEMONSTRATIVO: guarda apenas o nome e o e-mail da sessão, nunca a senha.
-const accountModal = document.querySelector("#accountModal");
-const accountOpen = document.querySelector("#accountOpen");
-const accountForm = document.querySelector("#accountForm");
-const accountNameField = document.querySelector("#accountNameField");
-const accountName = document.querySelector("#accountName");
-const accountEmail = document.querySelector("#accountEmail");
-const accountPassword = document.querySelector("#accountPassword");
-const accountFeedback = document.querySelector("#accountFeedback");
-const accountTitle = document.querySelector("#accountTitle");
-const accountSubmit = document.querySelector("#accountSubmit");
-const loginTab = document.querySelector("#loginTab");
-const registerTab = document.querySelector("#registerTab");
-const accountLogout = document.querySelector("#accountLogout");
-let accountMode = "login";
-let lastAccountTrigger = null;
-let demoProfile = JSON.parse(sessionStorage.getItem("entreatos-demo-profile") || "null");
-
-function updateAccountButton() {
-    accountOpen.textContent = demoProfile ? `Olá, ${demoProfile.name}` : "Entrar";
-}
-
-function setAccountMode(mode) {
-    accountMode = mode;
-    const registering = mode === "register";
-    accountNameField.hidden = !registering;
-    accountName.required = registering;
-    accountPassword.autocomplete = registering ? "new-password" : "current-password";
-    accountTitle.textContent = registering ? "Crie seu perfil." : "Bem-vindo ao Entreatos.";
-    accountSubmit.textContent = registering ? "CRIAR PERFIL" : "ENTRAR";
-    loginTab.classList.toggle("active", !registering);
-    registerTab.classList.toggle("active", registering);
-    loginTab.setAttribute("aria-pressed", String(!registering));
-    registerTab.setAttribute("aria-pressed", String(registering));
-    accountFeedback.textContent = "";
-}
-
-function openAccount() {
-    lastAccountTrigger = document.activeElement;
-    accountModal.hidden = false;
-    accountModal.setAttribute("aria-hidden", "false");
-    document.body.classList.add("modal-open");
-    accountLogout.hidden = !demoProfile;
-    accountForm.hidden = Boolean(demoProfile);
-    accountTitle.textContent = demoProfile ? `Olá, ${demoProfile.name}!` : "Bem-vindo ao Entreatos.";
-    accountFeedback.textContent = demoProfile ? "Você está usando um perfil demonstrativo nesta sessão." : "";
-    accountModal.querySelector(".account-close").focus();
-}
-
-function closeAccount() {
-    accountModal.hidden = true;
-    accountModal.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("modal-open");
-    if (lastAccountTrigger && document.contains(lastAccountTrigger)) lastAccountTrigger.focus();
-    lastAccountTrigger = null;
-}
-
-accountOpen.addEventListener("click", openAccount);
-accountModal.querySelectorAll("[data-close-account]").forEach(element => element.addEventListener("click", closeAccount));
-loginTab.addEventListener("click", () => setAccountMode("login"));
-registerTab.addEventListener("click", () => setAccountMode("register"));
-
-accountForm.addEventListener("submit", event => {
-    event.preventDefault();
-    if (!accountForm.checkValidity()) {
-        accountForm.reportValidity();
-        return;
-    }
-    const email = accountEmail.value.trim();
-    const name = accountMode === "register" ? accountName.value.trim() : (email.split("@")[0] || "Visitante");
-    // A senha é usada apenas para validar o preenchimento e não é armazenada.
-    demoProfile = { name, email };
-    sessionStorage.setItem("entreatos-demo-profile", JSON.stringify(demoProfile));
-    accountPassword.value = "";
-    accountForm.hidden = true;
-    accountLogout.hidden = false;
-    accountTitle.textContent = `Olá, ${name}!`;
-    accountFeedback.textContent = "Perfil demonstrativo iniciado com sucesso nesta sessão.";
-    updateAccountButton();
-});
-
-accountLogout.addEventListener("click", () => {
-    demoProfile = null;
-    sessionStorage.removeItem("entreatos-demo-profile");
-    accountForm.reset();
-    accountForm.hidden = false;
-    accountLogout.hidden = true;
-    setAccountMode("login");
-    accountTitle.textContent = "Você saiu do perfil.";
-    accountFeedback.textContent = "Até a próxima visita!";
-    updateAccountButton();
-});
-
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && !accountModal.hidden) closeAccount();
-});
+// Login demonstrativo. A senha nunca é armazenada.
+let accountMode='login',profile=JSON.parse(sessionStorage.getItem('entreatos-demo-profile')||'null');
+function updateAccountButton(){$('#accountOpen').textContent=profile?`Olá, ${profile.name}`:'Entrar';}
+function setAccountMode(mode){accountMode=mode;const register=mode==='register';$('#accountNameField').hidden=!register;$('#accountName').required=register;$('#accountPassword').autocomplete=register?'new-password':'current-password';$('#loginTab').classList.toggle('active',!register);$('#registerTab').classList.toggle('active',register);$('#loginTab').setAttribute('aria-pressed',String(!register));$('#registerTab').setAttribute('aria-pressed',String(register));$('#accountSubmit').textContent=register?'Criar perfil':'Entrar';$('#accountFeedback').textContent='';}
+$('#loginTab').addEventListener('click',()=>setAccountMode('login'));$('#registerTab').addEventListener('click',()=>setAccountMode('register'));
+$('#accountOpen').addEventListener('click',()=>{lastFocusedElement=document.activeElement;$('#accountForm').hidden=Boolean(profile);$('#accountLogout').hidden=!profile;$('#accountTitle').textContent=profile?`Olá, ${profile.name}!`:'Entre no Entreatos.';$('#accountFeedback').textContent=profile?'Perfil demonstrativo ativo nesta sessão.':'';$('#accountModal').hidden=false;document.body.classList.add('modal-open');$('#accountModal').querySelector('.modal-close').focus();});
+$('#accountForm').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;if(!form.checkValidity()){form.reportValidity();return;}const email=$('#accountEmail').value.trim();const name=accountMode==='register'?$('#accountName').value.trim():(email.split('@')[0]||'Visitante');profile={name,email};sessionStorage.setItem('entreatos-demo-profile',JSON.stringify(profile));$('#accountPassword').value='';form.hidden=true;$('#accountLogout').hidden=false;$('#accountTitle').textContent=`Olá, ${name}!`;$('#accountFeedback').textContent='Perfil demonstrativo iniciado nesta sessão. A senha não foi salva.';updateAccountButton();});
+$('#accountLogout').addEventListener('click',()=>{profile=null;sessionStorage.removeItem('entreatos-demo-profile');$('#accountForm').reset();$('#accountForm').hidden=false;$('#accountLogout').hidden=true;setAccountMode('login');$('#accountTitle').textContent='Você saiu do perfil.';$('#accountFeedback').textContent='Até a próxima visita!';updateAccountButton();});
 updateAccountButton();
 
-
-// Mantém o foco dentro das janelas abertas e devolve o foco ao controle que as abriu.
-document.addEventListener("keydown", event => {
-    const activeModal = !accountModal.hidden ? accountModal : (!detailsModal.hidden ? detailsModal : null);
-    if (!activeModal || event.key !== "Tab") return;
-
-    const focusableElements = Array.from(activeModal.querySelectorAll(
-        'a[href], button:not([disabled]):not([hidden]), input:not([disabled]):not([hidden]), select:not([disabled]):not([hidden]), textarea:not([disabled]):not([hidden]), [tabindex]:not([tabindex="-1"])'
-    )).filter(element => element.getClientRects().length > 0);
-
-    if (focusableElements.length === 0) {
-        event.preventDefault();
-        return;
-    }
-
-    const firstElement = focusableElements[0];
-    const lastElement = focusableElements[focusableElements.length - 1];
-
-    if (event.shiftKey && document.activeElement === firstElement) {
-        event.preventDefault();
-        lastElement.focus();
-    } else if (!event.shiftKey && document.activeElement === lastElement) {
-        event.preventDefault();
-        firstElement.focus();
-    }
+// Tecla Escape fecha o painel ou a janela aberta. Tab permanece dentro dos diálogos.
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){
+    if(!$('#detailsModal').hidden)closeModal('#detailsModal');else if(!$('#accountModal').hidden)closeModal('#accountModal');else if(!accessPanel.hidden)closeAccess();
+  }
+  const modal=!$('#accountModal').hidden?$('#accountModal'):(!$('#detailsModal').hidden?$('#detailsModal'):null);
+  if(modal&&event.key==='Tab'){
+    const focusable=[...modal.querySelectorAll('button:not([disabled]),input:not([disabled]),a[href],[tabindex="0"]')].filter(el=>!el.hidden&&el.getClientRects().length);
+    if(!focusable.length)return;const first=focusable[0],last=focusable[focusable.length-1];
+    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+  }
+  if(!accessPanel.hidden&&event.key==='Tab'){
+    const focusable=[...accessPanel.querySelectorAll('button:not([disabled])')];const first=focusable[0],last=focusable[focusable.length-1];
+    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+  }
 });
+
+// Preenche o filtro de gênero com os gêneros realmente presentes no catálogo.
+[...new Set(catalogItems.map(item=>item.genre))].sort((a,b)=>a.localeCompare(b,'pt-BR')).forEach(genre=>{const option=document.createElement('option');option.value=genre;option.textContent=genre;$('#genreFilter').append(option);});
+renderCatalog();renderFavorites();renderFeatured();

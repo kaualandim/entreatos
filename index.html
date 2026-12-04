@@ -1,273 +1,61 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Entreatos</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171321">
+  <meta name="description" content="Descubra filmes, séries e animes no Entreatos. Uma história leva a outra.">
+  <title>Entreatos — Uma história leva a outra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
-
 <body>
-    <a class="skip-link" href="#conteudoPrincipal">Pular para o conteúdo</a>
+  <a class="skip-link" href="#conteudoPrincipal">Pular para o conteúdo principal</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="Entreatos — início">
+        <svg class="brand-mark" viewBox="0 0 44 44" role="img" aria-label="Símbolo Entreatos"><path d="M22 3 40 14v16L22 41 4 30V14L22 3Z"/><path d="M15 14h14v4H19v4h9v4h-9v4h10v4H15V14Z"/></svg>
+        <span>entre<span class="brand-accent">atos</span><small>UMA HISTÓRIA LEVA A OUTRA</small></span>
+      </a>
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="mainMenu">Menu</button>
+      <div class="nav-links" id="mainMenu">
+        <a href="#inicio">Início</a><a href="#destaques">Destaques</a><a href="#catalogo">Explorar</a><a href="#minha-lista">Minha lista</a><a href="#contato">Contato</a>
+      </div>
+      <div class="nav-actions"><button class="icon-button" id="accessibilityOpen" type="button" aria-label="Abrir opções de acessibilidade" title="Acessibilidade">◉</button><button class="account-open" id="accountOpen" type="button">Entrar</button></div>
+    </nav>
+  </header>
 
-    <header>
-        <nav aria-label="Navegação principal">
-            <div class="logo">ENTREATOS</div>
+  <main id="conteudoPrincipal">
+    <section class="hero container" id="inicio" aria-labelledby="heroTitle">
+      <div class="hero-copy"><p class="eyebrow"><span></span> SEU PRÓXIMO UNIVERSO COMEÇA AQUI</p><h1 id="heroTitle">Toda história<br>merece ser <em>descoberta.</em></h1><p class="hero-description">Filmes, séries e animes para encontrar sua próxima obsessão, revisitar um clássico ou descobrir algo que ainda não estava no seu radar.</p><div class="hero-actions"><a class="button button-primary" href="#catalogo">Explorar catálogo <span aria-hidden="true">↗</span></a><a class="text-link" href="#destaques">Ver destaques <span aria-hidden="true">↓</span></a></div><div class="hero-note"><span class="sparkle">✳</span><span>Não sabe o que assistir? A gente te ajuda a encontrar.</span></div></div>
+      <div class="hero-art" aria-label="Colagem de pôsteres de filmes e séries"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-poster poster-back"><img src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Pôster de Interestelar" loading="eager"></div><div class="hero-poster poster-mid"><img src="https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg" alt="Pôster de A Origem" loading="eager"></div><div class="hero-poster poster-front"><img src="https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg" alt="Pôster de Parasita" loading="eager"></div><div class="floating-tag tag-top">✦ explore sem limites</div><div class="floating-tag tag-bottom">FILMES · SÉRIES · ANIMES</div></div>
+    </section>
 
-            <div class="menu">
-                <a href="#inicio">Descobrir</a>
-                <a href="#catalogo">Explorar</a>
-                <a href="#minha-lista">Minha Lista</a>
-                <button class="account-open" type="button" id="accountOpen">Entrar</button>
-            </div>
-            <div class="accessibility-tools" aria-label="Ferramentas de acessibilidade">
-                <button type="button" id="themeToggle" aria-pressed="false" aria-label="Ativar modo claro">☀ Modo claro</button>
-                <button type="button" id="fontDecrease" aria-label="Diminuir tamanho da fonte">A−</button>
-                <button type="button" id="fontIncrease" aria-label="Aumentar tamanho da fonte">A+</button>
-                <button type="button" id="contrastToggle" aria-pressed="false">Alto contraste</button>
-            </div>
-        </nav>
-    </header>
+    <section class="quick-search container" aria-label="Busca rápida"><div><span class="eyebrow">VAMOS ENCONTRAR?</span><h2>O que você está procurando?</h2></div><form id="quickSearchForm" class="search-form"><label class="sr-only" for="quickSearch">Pesquisar títulos, gêneros ou palavras-chave</label><span aria-hidden="true">⌕</span><input id="quickSearch" type="search" placeholder="Busque por título, gênero ou clima..."><button class="button button-primary" type="submit">Buscar</button></form></section>
 
+    <section class="section container" id="destaques" aria-labelledby="featuredTitle"><div class="section-heading"><div><p class="eyebrow">ESCOLHAS PARA COMEÇAR</p><h2 id="featuredTitle">Em <em>destaque.</em></h2><p>Histórias que merecem um lugar na sua lista.</p></div><div class="carousel-controls"><button type="button" id="carouselPrev" aria-label="Rolar destaques para a esquerda">←</button><button type="button" id="carouselNext" aria-label="Rolar destaques para a direita">→</button></div></div><div class="carousel-track" id="featuredTrack" tabindex="0" role="region" aria-label="Carrossel de produções em destaque" aria-roledescription="carrossel"></div></section>
 
-    <main id="conteudoPrincipal">
+    <section class="section catalog-section" id="catalogo" aria-labelledby="catalogTitle"><div class="container"><div class="section-heading catalog-heading"><div><p class="eyebrow">UM CATÁLOGO, MUITOS UNIVERSOS</p><h2 id="catalogTitle">Encontre sua próxima <em>história.</em></h2><p>Explore diferentes gêneros, formatos e possibilidades.</p></div><span class="catalog-stamp">DESCUBRA<br>ALGO NOVO ✳</span></div>
+      <div class="catalog-toolbar"><div class="catalog-search"><label class="sr-only" for="catalogSearch">Pesquisar no catálogo</label><span aria-hidden="true">⌕</span><input id="catalogSearch" type="search" placeholder="Título, gênero ou descrição..."></div><div class="filter-group" role="group" aria-label="Filtrar por formato"><button class="filter-chip active" data-type="todos" aria-pressed="true">Tudo</button><button class="filter-chip" data-type="Filme" aria-pressed="false">Filmes</button><button class="filter-chip" data-type="Série" aria-pressed="false">Séries</button><button class="filter-chip" data-type="Anime" aria-pressed="false">Animes</button></div><label class="sr-only" for="genreFilter">Filtrar por gênero</label><select id="genreFilter" class="genre-select"><option value="todos">Todos os gêneros</option></select></div>
+      <div class="catalog-status"><p id="catalogCount" aria-live="polite"></p><button id="clearFilters" class="clear-button" type="button">Limpar filtros</button></div><div class="catalog-grid" id="catalogGrid"></div><p class="empty-message" id="emptyMessage" hidden>Nenhuma história encontrada. Tente mudar sua busca ou seus filtros.</p>
+    </div></section>
 
-        <section class="hero" id="inicio">
-            <p class="eyebrow">UMA HISTÓRIA LEVA A OUTRA</p>
+    <section class="section container" id="minha-lista" aria-labelledby="favoritesTitle"><div class="section-heading"><div><p class="eyebrow">GUARDE PARA DEPOIS</p><h2 id="favoritesTitle">Sua lista <em>pessoal.</em></h2><p>Um cantinho para tudo que despertou sua curiosidade.</p></div></div><div class="catalog-grid favorites-grid" id="favoritesGrid"></div><p class="empty-message" id="favoritesEmpty">Sua lista ainda está vazia. Explore o catálogo e salve as histórias que chamarem sua atenção.</p></section>
 
-            <h1>O QUE VEM<br>DEPOIS?</h1>
+    <section class="discovery-band"><div class="container discovery-layout"><div><p class="eyebrow">UM EMPURRÃOZINHO CRIATIVO</p><h2>Qual é o seu <em>clima</em> hoje?</h2><p>Escolha o que combina com seu momento e deixe a descoberta por nossa conta.</p></div><div class="mood-area"><div class="moods" id="moodButtons"><button type="button" data-mood="leve" aria-pressed="false">☀ Leve</button><button type="button" data-mood="tenso" aria-pressed="false">◈ Tenso</button><button type="button" data-mood="emocionante" aria-pressed="false">♡ Emocionante</button><button type="button" data-mood="engracado" aria-pressed="false">✳ Engraçado</button><button type="button" data-mood="sombrio" aria-pressed="false">☾ Sombrio</button><button type="button" data-mood="reflexivo" aria-pressed="false">⌁ Reflexivo</button></div><button class="button button-primary" id="discoverButton" type="button">Encontrar uma história ↗</button><div class="discovery-result" id="discoveryResult" aria-live="polite" hidden></div></div></div></section>
 
-            <p class="hero-text">
-                Descubra uma nova história para assistir.
-            </p>
+    <section class="section container how-section" aria-labelledby="howTitle"><div class="section-heading"><div><p class="eyebrow">SIMPLES ASSIM</p><h2 id="howTitle">A próxima história está <em>perto.</em></h2><p>O Entreatos foi pensado para transformar a busca em descoberta.</p></div></div><div class="feature-cards"><article class="feature-card"><span class="feature-number">01</span><span class="feature-icon">⌕</span><h3>Explore sem complicação</h3><p>Pesquise por título, gênero ou formato e encontre opções que combinam com você.</p></article><article class="feature-card"><span class="feature-number">02</span><span class="feature-icon">✦</span><h3>Descubra novos mundos</h3><p>Encontre produções conhecidas e histórias que talvez ainda não tenham chegado até você.</p></article><article class="feature-card"><span class="feature-number">03</span><span class="feature-icon">♡</span><h3>Monte sua coleção</h3><p>Salve seus favoritos e mantenha por perto aquilo que quer assistir depois.</p></article></div></section>
 
-            <button type="button" id="heroDiscoverButton">COMEÇAR A DESCOBRIR</button>
-        </section>
+    <section class="contact-section" id="contato"><div class="container contact-layout"><div><p class="eyebrow">A CONVERSA CONTINUA</p><h2>Tem uma ideia?<br><em>Conta pra gente.</em></h2><p>Uma sugestão, uma dúvida ou aquela produção que não pode faltar no catálogo.</p><div class="contact-aside">✳ Toda história leva a outra. A sua também.</div></div><form class="contact-form" id="contactForm"><div class="form-row"><div class="form-field"><label for="contactName">Seu nome</label><input id="contactName" name="name" autocomplete="name" required minlength="2" placeholder="Como podemos te chamar?"></div><div class="form-field"><label for="contactEmail">Seu e-mail</label><input id="contactEmail" name="email" type="email" autocomplete="email" required placeholder="voce@email.com"></div></div><div class="form-field"><label for="contactMessage">Sua mensagem</label><textarea id="contactMessage" name="message" rows="4" required minlength="10" placeholder="Escreva sua mensagem..."></textarea></div><button class="button button-primary" type="submit">Enviar mensagem ↗</button><p class="form-feedback" id="contactFeedback" role="status" aria-live="polite"></p><small>Protótipo acadêmico: os campos são validados no navegador, mas a mensagem não é enviada a um servidor.</small></form></div></section>
+  </main>
 
+  <footer class="site-footer"><div class="container footer-main"><a class="brand" href="#inicio"><svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3 40 14v16L22 41 4 30V14L22 3Z"/><path d="M15 14h14v4H19v4h9v4h-9v4h10v4H15V14Z"/></svg><span>entre<span class="brand-accent">atos</span><small>UMA HISTÓRIA LEVA A OUTRA</small></span></a><p>Descobrir também faz parte de assistir.</p><div class="footer-links"><a href="#inicio">Início</a><a href="#catalogo">Catálogo</a><a href="#contato">Contato</a><button id="footerAccess" type="button">Acessibilidade</button></div></div><div class="container footer-bottom"><span>© 2026 Entreatos · Projeto acadêmico</span><span>Feito para quem ama boas histórias.</span></div><p class="tmdb-credit">Pôsteres e metadados ilustrativos vinculados às fontes indicadas no README. Entreatos não é afiliado aos titulares das obras.</p></footer>
 
-
-        <section class="featured-section" aria-labelledby="featuredTitle">
-            <div class="featured-heading">
-                <div>
-                    <p class="section-label">EM DESTAQUE</p>
-                    <h2 id="featuredTitle">Histórias para descobrir.</h2>
-                </div>
-                <div class="carousel-controls">
-                    <button type="button" id="carouselPrev" aria-label="Ver títulos anteriores">&#8592;</button>
-                    <button type="button" id="carouselNext" aria-label="Ver próximos títulos">&#8594;</button>
-                </div>
-            </div>
-            <div class="featured-track" id="featuredTrack" role="region" aria-roledescription="carrossel" aria-label="Produções em destaque"></div>
-        </section>
-
-        <section class="search-section">
-
-            <p class="section-label">JÁ SABE DO QUE GOSTA?</p>
-
-            <h2>Parta de uma história.</h2>
-
-            <div class="search-box">
-                <label class="sr-only" for="quickSearch">Pesquisar filmes, séries e animes</label>
-                <input
-                    id="quickSearch"
-                    type="search"
-                    placeholder="Digite um filme, série ou anime..."
-                >
-                <button type="button" id="quickSearchButton">BUSCAR</button>
-            </div>
-
-        </section>
-
-        <section class="catalog-section" id="catalogo">
-            <p class="section-label">SEU PRÓXIMO UNIVERSO</p>
-            <h2>Explore histórias.</h2>
-            <p class="catalog-intro">Filmes, séries e animes escolhidos para despertar sua curiosidade.</p>
-
-            <div class="catalog-tools">
-                <label class="sr-only" for="catalogSearch">Pesquisar no catálogo</label>
-                <input id="catalogSearch" type="search" placeholder="Buscar título ou gênero...">
-                <label class="sr-only" for="typeFilter">Filtrar por tipo</label>
-                <select id="typeFilter">
-                    <option value="todos">Todos os formatos</option>
-                    <option value="Filme">Filmes</option>
-                    <option value="Série">Séries</option>
-                    <option value="Anime">Animes</option>
-                </select>
-            </div>
-            <p class="catalog-count" id="catalogCount" aria-live="polite"></p>
-            <div class="catalog-grid" id="catalogGrid"></div>
-            <p class="empty-message" id="emptyMessage" hidden>Nenhum título encontrado. Tente outra pesquisa.</p>
-        </section>
-
-        <section class="favorites-section" id="minha-lista">
-            <p class="section-label">GUARDADAS PARA DEPOIS</p>
-            <h2>Minha lista.</h2>
-            <p class="catalog-intro">As histórias que você quer assistir, reunidas em um só lugar.</p>
-            <div class="catalog-grid" id="favoritesGrid"></div>
-            <p class="empty-message" id="favoritesEmpty">Você ainda não salvou nenhum título. Explore o catálogo e toque no coração para guardar uma história.</p>
-        </section>
-
-        <section class="recommendation">
-
-            <p class="section-label">ENCONTRAMOS ALGO PARA VOCÊ</p>
-
-            <div class="recommendation-content">
-
-        <div class="poster">
-    <img src="images/posterinterestelar.webp" alt="Pôster de Interestelar">
-</div>
-                <div class="movie-info">
-
-                    <p class="reason">
-                        PORQUE VOCÊ GOSTOU DE...
-                    </p>
-
-                    <h2>Interestelar</h2>
-
-                    <p class="genres">
-                        Ficção científica · Drama · Aventura
-                    </p>
-
-                    <p class="description">
-                        Uma nova história para continuar sua jornada
-                        pelo cinema.
-                    </p>
-
-                    <div class="actions">
-                        <button>SALVAR</button>
-                        <button class="secondary">VER MAIS</button>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-       <section class="explore">
-
-    <p class="section-label">EXPLORE</p>
-
-    <h2>E HOJE, VAI DE QUÊ?</h2>
-
-    <p class="explore-text">
-        Escolha uma ou várias opções e deixe o Entreatos encontrar a próxima história.
-    </p>
-
-    <div class="moods">
-        <button>ENGRAÇADO</button>
-        <button>TENSO</button>
-        <button>LEVE</button>
-        <button>ESTRANHO</button>
-        <button>EMOCIONANTE</button>
-        <button>PRA PENSAR</button>
-        <button>ACONCHEGANTE</button>
-        <button>SOMBRIO</button>
-    </div>
-    <button class="discover-button">ENCONTRAR MINHA PRÓXIMA HISTÓRIA</button>
-
-    <div class="discovery-result" id="discoveryResult">
-
-    <p class="section-label">SUA PRÓXIMA HISTÓRIA</p>
-
-    <h3>Encontramos algo para você.</h3>
-
-    <p>
-        Escolhemos uma história com base nas opções que você selecionou.
-    </p>
-
-    <button>VER RECOMENDAÇÃO</button>
-
-</div>
-
-</section>
-
-        <section class="contact-section" id="contato" aria-labelledby="contactTitle">
-            <p class="section-label">FALE COM A GENTE</p>
-            <h2 id="contactTitle">Sua opinião também faz parte da história.</h2>
-            <p class="catalog-intro">Envie uma dúvida, sugestão ou comentário sobre o Entreatos.</p>
-            <form class="contact-form" id="contactForm">
-                <div class="form-field">
-                    <label for="contactName">Seu nome</label>
-                    <input id="contactName" name="name" type="text" autocomplete="name" required minlength="2" placeholder="Como podemos te chamar?">
-                </div>
-                <div class="form-field">
-                    <label for="contactEmail">E-mail</label>
-                    <input id="contactEmail" name="email" type="email" autocomplete="email" required placeholder="voce@email.com">
-                </div>
-                <div class="form-field form-field-full">
-                    <label for="contactMessage">Mensagem</label>
-                    <textarea id="contactMessage" name="message" rows="5" required minlength="10" placeholder="Escreva sua mensagem..."></textarea>
-                </div>
-                <button class="contact-submit" type="submit">ENVIAR MENSAGEM</button>
-                <p class="form-feedback" id="contactFeedback" role="status" aria-live="polite"></p>
-            </form>
-            <p class="form-note">Demonstração acadêmica: a mensagem é validada nesta página e não é enviada a um servidor.</p>
-        </section>
-
-    </main>
-
-    <!-- Janela de detalhes: começa escondida e é preenchida pelo JavaScript. -->
-    <div class="details-modal" id="detailsModal" hidden aria-hidden="true">
-        <div class="details-backdrop" data-close-details></div>
-        <section class="details-dialog" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
-            <button class="details-close" type="button" aria-label="Fechar detalhes" data-close-details>&times;</button>
-            <div class="details-art" id="detailsArt" aria-hidden="true"></div>
-            <div class="details-content">
-                <p class="section-label" id="detailsType"></p>
-                <h2 id="detailsTitle"></h2>
-                <p class="details-meta" id="detailsMeta"></p>
-                <p class="details-description" id="detailsDescription"></p>
-                <button class="favorite-button details-favorite" id="detailsFavorite" type="button"></button>
-            </div>
-        </section>
-    </div>
-
-    <!-- Login demonstrativo: não utiliza servidor nem armazena senhas. -->
-    <div class="account-modal" id="accountModal" hidden aria-hidden="true">
-        <div class="account-backdrop" data-close-account></div>
-        <section class="account-dialog" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
-            <button class="account-close" type="button" aria-label="Fechar janela" data-close-account>&times;</button>
-            <p class="section-label">SUA EXPERIÊNCIA</p>
-            <h2 id="accountTitle">Bem-vindo ao Entreatos.</h2>
-            <p class="account-intro">Entre ou crie um perfil demonstrativo para esta experiência.</p>
-            <div class="account-tabs" role="group" aria-label="Tipo de acesso">
-                <button type="button" class="account-tab active" id="loginTab" aria-pressed="true">Entrar</button>
-                <button type="button" class="account-tab" id="registerTab" aria-pressed="false">Criar conta</button>
-            </div>
-            <form id="accountForm" class="account-form">
-                <div class="form-field" id="accountNameField" hidden>
-                    <label for="accountName">Nome</label>
-                    <input id="accountName" name="name" type="text" autocomplete="name" minlength="2" placeholder="Seu nome">
-                </div>
-                <div class="form-field">
-                    <label for="accountEmail">E-mail</label>
-                    <input id="accountEmail" name="email" type="email" autocomplete="email" required placeholder="voce@email.com">
-                </div>
-                <div class="form-field">
-                    <label for="accountPassword">Senha (somente demonstração)</label>
-                    <input id="accountPassword" name="password" type="password" autocomplete="current-password" required minlength="4" placeholder="Digite uma senha">
-                </div>
-                <button class="contact-submit" type="submit" id="accountSubmit">ENTRAR</button>
-                <p class="form-feedback" id="accountFeedback" role="status" aria-live="polite"></p>
-            </form>
-            <button class="logout-button" type="button" id="accountLogout" hidden>Sair do perfil demonstrativo</button>
-            <p class="form-note">A senha não é salva. Este recurso simula a interface de login e cadastro, sem autenticação real.</p>
-        </section>
-    </div>
-
-    <footer id="perfil">
-        <div class="logo">ENTREATOS</div>
-
-        <p>Uma história leva a outra.</p>
-        <a href="#contato">Contato</a>
-    </footer>
-
-    <script src="script.js"></script>
-
+  <aside class="accessibility-panel" id="accessibilityPanel" hidden aria-labelledby="accessTitle"><div class="panel-heading"><div><p class="eyebrow">PERSONALIZE SUA EXPERIÊNCIA</p><h2 id="accessTitle">Acessibilidade</h2></div><button type="button" class="panel-close" id="accessibilityClose" aria-label="Fechar painel">×</button></div><div class="access-control"><span>Tema</span><div class="control-pair"><button type="button" id="themeDark">Escuro</button><button type="button" id="themeLight">Claro</button></div></div><div class="access-control"><span>Tamanho do texto</span><div class="control-pair"><button type="button" id="fontDecrease" aria-label="Diminuir texto">A−</button><button type="button" id="fontReset">Padrão</button><button type="button" id="fontIncrease" aria-label="Aumentar texto">A+</button></div></div><div class="access-control"><span>Contraste reforçado</span><button type="button" id="contrastToggle" aria-pressed="false">Ativar alto contraste</button></div><p class="panel-note">As preferências são salvas neste navegador. Use Tab para navegar e Escape para fechar este painel.</p></aside>
+  <div class="modal-layer" id="detailsModal" hidden><div class="modal-backdrop" data-close-details></div><section class="details-dialog" role="dialog" aria-modal="true" aria-labelledby="detailsTitle"><button class="modal-close" type="button" data-close-details aria-label="Fechar detalhes">×</button><div class="details-poster" id="detailsPoster"></div><div class="details-copy"><p class="eyebrow" id="detailsType"></p><h2 id="detailsTitle"></h2><p class="details-meta" id="detailsMeta"></p><p id="detailsDescription"></p><button class="button button-primary" id="detailsFavorite" type="button">♡ Adicionar à minha lista</button></div></section></div>
+  <div class="modal-layer" id="accountModal" hidden><div class="modal-backdrop" data-close-account></div><section class="account-dialog" role="dialog" aria-modal="true" aria-labelledby="accountTitle"><button class="modal-close" type="button" data-close-account aria-label="Fechar janela">×</button><p class="eyebrow">SUA EXPERIÊNCIA</p><h2 id="accountTitle">Entre no Entreatos.</h2><p>Este perfil é demonstrativo e funciona somente nesta sessão.</p><div class="account-tabs"><button type="button" id="loginTab" class="active" aria-pressed="true">Entrar</button><button type="button" id="registerTab" aria-pressed="false">Criar perfil</button></div><form id="accountForm"><div class="form-field" id="accountNameField" hidden><label for="accountName">Nome</label><input id="accountName" minlength="2" autocomplete="name" placeholder="Seu nome"></div><div class="form-field"><label for="accountEmail">E-mail</label><input id="accountEmail" type="email" required autocomplete="email" placeholder="voce@email.com"></div><div class="form-field"><label for="accountPassword">Senha (não será salva)</label><input id="accountPassword" type="password" required minlength="4" autocomplete="current-password" placeholder="Digite qualquer senha para a demonstração"></div><button class="button button-primary" id="accountSubmit" type="submit">Entrar</button></form><button class="logout-button" id="accountLogout" type="button" hidden>Sair do perfil</button><p class="form-feedback" id="accountFeedback" role="status" aria-live="polite"></p></section></div>
+  <script src="script.js"></script>
 </body>
 </html>

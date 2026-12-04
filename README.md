@@ -2,41 +2,17 @@
 
 > Uma história leva a outra.
 
-O Entreatos é um protótipo acadêmico de uma plataforma de descoberta de entretenimento. A proposta é ajudar o usuário a explorar filmes, séries e animes, pesquisar títulos, conhecer detalhes e guardar produções em uma lista pessoal.
-
-## Objetivo
-
-Este projeto foi desenvolvido para a disciplina de Desenvolvimento de Interfaces. O foco é demonstrar estruturação com HTML, estilização com CSS e interações com JavaScript, incluindo recursos básicos de acessibilidade e persistência de preferências no navegador.
-
-**Importante:** o Entreatos é um catálogo demonstrativo, não um serviço de streaming. Não reproduz filmes ou séries e não consulta uma base de dados externa.
+O Entreatos é um protótipo acadêmico de descoberta de entretenimento. O site reúne filmes, séries e animes em um catálogo para que o usuário possa pesquisar, explorar gêneros, conhecer produções e guardar títulos em uma lista pessoal. Não é um serviço de streaming e não reproduz vídeos.
 
 ## Tecnologias
 
-- **HTML5:** estrutura semântica e formulários.
-- **CSS3:** identidade visual, layout, responsividade e temas.
-- **JavaScript:** catálogo, pesquisa, filtros, carrossel, recomendações, favoritos, janelas modais e validação de formulários.
-- **LocalStorage:** favoritos e preferências de aparência/tamanho de fonte/contraste.
-- **SessionStorage:** dados básicos do perfil demonstrativo durante a sessão do navegador.
-
-Não foi utilizado framework CSS ou biblioteca JavaScript.
-
-## Funcionalidades implementadas
-
-- Catálogo local com filmes, séries e animes cadastrados em um array de objetos no `script.js`.
-- Pesquisa rápida na página inicial e pesquisa no catálogo.
-- Filtro do catálogo por tipo de produção.
-- Cartões criados dinamicamente com JavaScript.
-- Janela de detalhes de cada produção.
-- Lista de favoritos persistida no `LocalStorage`.
-- Carrossel horizontal de títulos em destaque, com controles anterior/próximo.
-- Recomendações demonstrativas a partir de humores selecionados.
-- Alternância entre tema escuro e claro.
-- Controles para aumentar e diminuir o tamanho da fonte.
-- Opção visual de alto contraste.
-- Link para pular diretamente ao conteúdo principal.
-- Janelas de detalhes e conta com suporte a Escape, retorno de foco e contenção básica do foco pela tecla Tab.
-- Formulário de contato com validação no navegador.
-- Interface demonstrativa de login/cadastro, sem autenticação real e sem salvar senhas.
+- **HTML5:** estrutura semântica, navegação, formulários e diálogos.
+- **CSS3:** identidade visual, temas, cartões, carrossel e responsividade.
+- **JavaScript puro:** catálogo, pesquisa, filtros, favoritos, recomendações, modais e controles de acessibilidade.
+- **LocalStorage:** favoritos e preferências de tema, contraste e tamanho do texto.
+- **SessionStorage:** perfil demonstrativo durante a sessão atual.
+- **Google Fonts:** famílias Manrope e DM Sans.
+- **TMDB Image CDN:** origem de alguns pôsteres remotos utilizados como referência visual. O projeto não utiliza a API de dados do TMDB nem requer chave de API.
 
 ## Estrutura dos arquivos
 
@@ -46,64 +22,80 @@ Entreatos/
 ├── style.css
 ├── script.js
 ├── README.md
-├── VERSAO.txt
 └── images/
     └── posterinterestelar.webp
 ```
-## Etapas de desenvolvimento
-
-O desenvolvimento do Entreatos foi realizado gradualmente, começando pela criação da estrutura básica da página com HTML. Nessa etapa, foram organizadas as principais seções, como apresentação, catálogo e contato.
-
-Em seguida, foi desenvolvido o CSS, responsável pela identidade visual do projeto, incluindo a paleta de cores, os cartões, os botões e a adaptação para diferentes tamanhos de tela.
-
-Com a estrutura e a aparência definidas, foram adicionadas funcionalidades utilizando JavaScript, como pesquisa, filtros, carrossel, favoritos e visualização de detalhes.
-
-Posteriormente, foram implementados recursos de acessibilidade e usabilidade, incluindo alternância de temas, controles de tamanho da fonte, alto contraste e melhorias na navegação pelo teclado.
-
-Por fim, foram realizados testes no navegador para verificar as funcionalidades e corrigir problemas, e o projeto foi publicado por meio do GitHub Pages.
 
 ## Como executar
 
-1. Baixe ou clone este repositório.
-2. Extraia os arquivos, caso estejam compactados.
-3. Abra a pasta no Visual Studio Code.
-4. Abra `index.html` no navegador. Para desenvolvimento, pode usar a extensão Live Server.
-5. Mantenha `index.html`, `style.css`, `script.js` e a pasta `images` na estrutura indicada para que os caminhos funcionem.
+1. Baixe ou clone o repositório.
+2. Abra a pasta no Visual Studio Code.
+3. Abra `index.html` no navegador ou utilize a extensão Live Server.
+4. Para visualizar os pôsteres remotos, é necessária conexão com a internet. Se uma imagem não carregar, o cartão mantém uma capa alternativa estilizada.
 
-Não é necessário instalar dependências ou iniciar um servidor de backend.
+Não há dependências para instalar nem backend para iniciar.
 
-## Como testar as principais funções
+## Funcionalidades
 
-1. Digite um título ou gênero na pesquisa e confira os resultados.
-2. Selecione um tipo no filtro do catálogo.
-3. Abra os detalhes de um cartão.
-4. Adicione e remova títulos da Minha Lista; atualize a página para verificar a persistência.
-5. Use as setas do carrossel.
-6. Selecione humores e solicite uma recomendação.
-7. Alterne tema, tamanho da fonte e alto contraste; atualize a página para verificar as preferências salvas.
-8. Abra a janela de conta e teste a interface demonstrativa.
-9. Envie o formulário de contato com campos válidos e inválidos.
-10. Use Tab, Shift+Tab e Escape para testar a navegação por teclado e o fechamento das janelas.
+- Catálogo de filmes, séries e animes cadastrado em um array de objetos no `script.js`.
+- Pesquisa por título, gênero, formato e descrição.
+- Filtros por formato e gênero, com opção para limpar os filtros.
+- Carrossel horizontal de destaques com controles anterior/próximo e rolagem por teclado.
+- Cartões com pôster, ano, gênero e acesso aos detalhes.
+- Modal de detalhes com opção de favoritar.
+- Lista pessoal de favoritos salva no LocalStorage.
+- Recomendações demonstrativas por clima/humor.
+- Painel de acessibilidade com tema claro/escuro, tamanho de texto e alto contraste.
+- Preferências visuais persistidas no navegador.
+- Navegação responsiva com menu para telas menores.
+- Formulário de contato com validação local.
+- Login/cadastro demonstrativo; não existe autenticação real e a senha não é armazenada.
+
+## Como adicionar uma produção
+
+No começo de `script.js`, localize o array `catalogItems` e adicione um objeto seguindo este modelo:
+
+```js
+{
+  title: 'Nome da produção',
+  type: 'Filme', // Filme, Série ou Anime
+  year: 2025,
+  genre: 'Aventura',
+  moods: ['leve', 'emocionante'],
+  description: 'Uma breve sinopse escrita para apresentar a produção.',
+  poster: 'https://endereco-da-imagem/poster.jpg',
+  featured: true // opcional: inclui no carrossel de destaques
+}
+```
+
+Use uma imagem que corresponda à produção e confira se o endereço funciona. Se não houver pôster disponível, remova a propriedade `poster`: o cartão mostrará uma capa alternativa. Não reutilize a imagem de uma produção em outra.
+
+## Acessibilidade e usabilidade
+
+Foram incluídos link para pular ao conteúdo, landmarks semânticos, labels, textos alternativos para imagens carregadas, foco visível, operação por teclado, mensagens de estado, controles com nomes acessíveis, modais com fechamento por Escape e contenção básica de foco, preferência por movimento reduzido, ajuste de texto e temas com variáveis CSS.
+
+O projeto é um protótipo acadêmico e **não possui certificação de conformidade WCAG**. Ainda são necessários testes completos com leitores de tela, auditoria automatizada e manual de contraste em todos os estados, zoom/reflow, navegação integral por teclado e dispositivos reais. O alto contraste é um recurso complementar e não substitui esses testes.
 
 ## Limitações conhecidas
 
-- O catálogo é estático e cadastrado manualmente no JavaScript. Não há API ou banco de dados.
-- O carrossel exibe uma seleção dos primeiros títulos cadastrados; os controles deslocam a faixa horizontalmente.
-- O login/cadastro é apenas uma simulação de interface. Não verifica credenciais, não cria contas reais e não deve ser usado com senhas verdadeiras.
-- O formulário de contato valida os campos localmente, mas não envia mensagens para um servidor.
-- As capas estilizadas do catálogo são elementos gráficos gerados pela interface; há uma imagem local de Interestelar na seção de recomendação.
-- O uso de recursos de acessibilidade não significa, por si só, conformidade integral com WCAG. Contraste, zoom, leitor de tela, foco, teclado e comportamento responsivo ainda precisam ser avaliados e documentados em testes.
+- O catálogo é estático e mantido manualmente no JavaScript; não há API de catálogo ou banco de dados.
+- Parte dos pôsteres depende de imagens remotas e de conexão com a internet. O fallback evita que a ausência de uma imagem quebre o cartão.
+- O carrossel é uma faixa horizontal com controles de rolagem, não um slideshow automático.
+- Favoritos e preferências ficam somente no navegador utilizado.
+- Login/cadastro é uma simulação local, sem autenticação real, conta persistente ou armazenamento de senha.
+- O formulário apenas valida os dados no navegador e não envia mensagens.
+- Recomendações por humor são demonstrativas e usam os dados cadastrados manualmente.
 
-## Acessibilidade e avaliação
+## Créditos de imagens
 
-O projeto inclui rótulos de formulário, regiões e títulos identificados, link para pular ao conteúdo, estados `aria-pressed` em controles, mensagens com `aria-live`, foco visível, operação básica por teclado e contenção de foco nas janelas modais.
+Alguns pôsteres são servidos pelo CDN de imagens do The Movie Database (TMDB). As imagens pertencem aos respectivos titulares. Entreatos é um projeto acadêmico independente, não afiliado, endossado ou certificado pelo TMDB. Consulte https://www.themoviedb.org/ e https://developer.themoviedb.org/docs/image-basics para informações sobre imagens e atribuição. Outros direitos permanecem com seus respectivos titulares.
 
-Para o relatório acadêmico, registre os resultados reais dos testes de contraste e navegação. Não declare conformidade WCAG sem verificar os critérios aplicáveis e documentar as evidências.
+## Projeto acadêmico
 
-## Histórico de versões
+Desenvolvido para a disciplina Desenvolvimento de Interfaces — 2/2026. O objetivo é demonstrar fundamentos de HTML, CSS, JavaScript, UI/UX, usabilidade e acessibilidade em uma interface de descoberta de entretenimento.
 
-O desenvolvimento foi realizado incrementalmente. As versões de trabalho acrescentaram, em etapas, catálogo e pesquisa, favoritos, detalhes, carrossel, acessibilidade, conta demonstrativa, contato e melhorias de navegação/foco. Mantenha os arquivos de cada versão ou os commits no GitHub para demonstrar a evolução do projeto.
 
-## Créditos
 
-Projeto acadêmico desenvolvido para a disciplina de Desenvolvimento de Interfaces. Os títulos citados pertencem aos seus respectivos criadores e titulares; são utilizados apenas como exemplos de catálogo.
+## Créditos das imagens
+
+Os pôsteres são carregados de fontes externas e podem depender de conexão com a internet. Entre as fontes consultadas estão IMP Awards (Stranger Things), The Last of Us Wiki (arte promocional de The Last of Us) e Cinema King (pôster de Coraline). As imagens permanecem pertencentes aos respectivos titulares.
